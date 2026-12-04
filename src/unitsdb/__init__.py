@@ -69,3 +69,14 @@ def find(kind, key):
 def provenance():
     """Return source release and generation metadata."""
     return deepcopy(_json("unitsdb.json")["provenance"])
+
+
+def names_for(record, lang="en"):
+    """Names for one language, in dataset order."""
+    return [name for name in record.get("names", []) if name.get("lang") == lang]
+
+
+def primary_name(record, lang="en"):
+    """The primary name: an explicit `primary` wins, otherwise the first."""
+    names = names_for(record, lang)
+    return next((name for name in names if name.get("primary")), names[0] if names else None)
